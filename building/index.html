@@ -44,13 +44,15 @@ footer{padding:14px 20px 22px;text-align:center;font-size:.9rem}
 <script>
 /* Reklam giriş sayfası: ziyaretçiyi App Store'a taşır.
    Kullanım:  /building/            -> Apple raporunda "instagram"
-              /building/?k=reels1   -> Apple raporunda "instagram-reels1" (her reklam için ayrı isim) */
+              /building/?k=reels1   -> Apple raporunda "instagram-reels1" (her reklam için ayrı isim)
+              /building/?s=tiktok   -> Apple raporunda "tiktok" (Instagram dışındaki yerler) */
 var PIXEL_ID='';            // Meta Pixel numarası (Events Manager). Boşken Meta'ya hiçbir veri gitmez.
 var PT='129981188', APP='6847835728';
 (function(){
  var q=new URLSearchParams(location.search);
  var k=(q.get('k')||q.get('utm_campaign')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,19);
- var ct='instagram'+(k?'-'+k:'');
+ var src=(q.get('s')||'instagram').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,14)||'instagram';
+ var ct=src+(k?'-'+k:'');
  var url='https://apps.apple.com/app/apple-store/id'+APP+'?pt='+PT+'&ct='+encodeURIComponent(ct)+'&mt=8';
  var get=document.getElementById('get'),state=document.getElementById('state');get.href=url;
  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
