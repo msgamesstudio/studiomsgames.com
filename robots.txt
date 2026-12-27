@@ -1,3 +1,2 @@
 User-agent: *
 Allow: /
-Sitemap: https://studiomsgames.com/sitemap.xml
